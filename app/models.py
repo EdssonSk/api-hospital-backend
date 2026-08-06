@@ -58,10 +58,10 @@ CAMPOS_FICHA = [
     "protocolo",
     "ciclo",
     "autorizacao",
-    "medicamento",
-    "dose_realizada",
     "infusao",
     "justificativa",
+    "data_estimada_atendimento", # ADICIONADO
+    "medicamentos",              # ADICIONADO
 ]
 
 
@@ -80,10 +80,12 @@ class Paciente(Base):
     protocolo = Column(String(120))
     ciclo = Column(String(60))
     autorizacao = Column(String(120))
-    medicamento = Column(String(200))
-    dose_realizada = Column(String(120))
     infusao = Column(String(120))
     justificativa = Column(Text)
+
+    # --- NOVOS CAMPOS ADICIONADOS AQUI ---
+    data_estimada_atendimento = Column(DateTime, nullable=True)
+    medicamentos = Column(JSON, default=list)
 
     criado_por_id = Column(UUID(as_uuid=False), ForeignKey("usuarios.id"), nullable=False)
     criado_em = Column(DateTime, default=datetime.utcnow, nullable=False)

@@ -5,6 +5,11 @@ from pydantic import BaseModel, ConfigDict
 
 from app.models import Acao, Setor
 
+# ---------- Novo Molde para os Medicamentos ----------
+class MedicamentoItem(BaseModel):
+    nome: str
+    dose: str
+
 
 # ---------- Autenticação ----------
 
@@ -43,10 +48,13 @@ class PacienteBase(BaseModel):
     protocolo: Optional[str] = None
     ciclo: Optional[str] = None
     autorizacao: Optional[str] = None
-    medicamento: Optional[str] = None
-    dose_realizada: Optional[str] = None
     infusao: Optional[str] = None
     justificativa: Optional[str] = None
+    
+    # --- NOVOS CAMPOS ADICIONADOS AQUI ---
+    data_estimada_atendimento: Optional[datetime] = None
+    medicamentos: Optional[list[MedicamentoItem]] = []
+    # (Note que os campos antigos "medicamento" e "dose_realizada" foram removidos)
 
 
 class PacienteCreate(PacienteBase):
